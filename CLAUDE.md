@@ -55,13 +55,13 @@ Personal portfolio site for Joachim Demuth (Tech Lead, Copenhagen). Live at prod
 ### Layout
 
 - Max width `640px`, centered, `px-6 py-16 md:py-10`
-- Nav: 5 links — home, projects, music, photos, notes — all using `<GradientText>`
+- Nav: 4 links — home, projects, music, photos — all using `<GradientText>`. `/notes` exists but is deliberately unlisted (not in nav, sitemap or `llms.txt`) until it's ready
 
 ## Pages & content model
 
 ### `/` — Home
 
-- Bio + experience timeline (hardcoded in `app/page.tsx`)
+- Bio in `app/page.tsx`; experience timeline reads from `lib/profile.ts`
 - Live Spotify now-playing widget (compact, polls every 30s, only renders when something is playing)
 - Social links: GitHub, X, LinkedIn, email
 
@@ -75,7 +75,7 @@ Personal portfolio site for Joachim Demuth (Tech Lead, Copenhagen). Live at prod
 
 ### `/music` — Music
 
-- Server component, `revalidate = 120` (2 minutes)
+- Server component, `revalidate = 120` (2 minutes). Spotify data fetches use `next: { revalidate: 120 }`; never add `cache: "no-store"` to them or the page silently becomes dynamic (only `getNowPlaying` may use no-store)
 - Fetches from Spotify: top artists (short_term, 8), top tracks (short_term, 10), recently played (15)
 - Artist images shown in grayscale, color on hover
 - Now-playing widget at top polls `/api/spotify/now-playing` client-side every 30s
@@ -105,7 +105,7 @@ Personal portfolio site for Joachim Demuth (Tech Lead, Copenhagen). Live at prod
 Library at `lib/discogs.ts`. Fetches the public collection for the configured username — no API key required. Rate limiter at `lib/rate-limit.ts` (8 req/60s, in-memory).
 
 - Username: `DISCOGS_USERNAME` env var, defaults to `"demuth11"`
-- Collection revalidates every 3600s (1 hour) — records don't change often
+- Collection revalidates every 604800s (1 week) — records don't change often
 - Image domain `i.discogs.com` already whitelisted in `next.config.ts`
 - `getCollection()` returns `VinylRecord[]` sorted by artist
 
@@ -114,6 +114,19 @@ Library at `lib/discogs.ts`. Fetches the public collection for the configured us
 Library at `lib/spotify.ts`. Uses refresh token flow — no user auth needed at runtime. All functions gracefully return empty/null on error.
 
 Functions: `getNowPlaying()`, `getRecentlyPlayed(limit)`, `getTopTracks(timeRange, limit)`, `getTopArtists(timeRange, limit)`
+
+## Discoverability (search + AI)
+
+Keep these in sync when roles, projects or contact details change:
+
+- `lib/profile.ts` — source of truth for experience, highlights, skills, education. Feeds the home page timeline and `GET /api/profile` (JSON, deliberately not linked in the UI)
+- `public/llms.txt` — hand-written, **not** generated; update it manually alongside `lib/profile.ts` and `projects/data.ts`
+- `app/page.tsx` — Person JSON-LD (wrapped in `ProfilePage`)
+- `app/robots.ts` — explicitly allows AI crawlers; `app/sitemap.ts` — `/notes` intentionally excluded
+- Page titles: set `title: "Projects"` etc. — the layout template appends " — Joachim Demuth". Never include the name in a page title
+- Canonical URLs come from `alternates.canonical: "./"` in the layout
+- Contact address: `hello@joachimdemuth.com` (appears in `app/page.tsx`, `app/projects/page.tsx`, `public/llms.txt`, `/api/profile`). Don't publish company valuation figures — unconfirmed and not public
+- Tone: the site is not job-hunting; no "hire me" or availability CTAs
 
 ## Content update patterns
 

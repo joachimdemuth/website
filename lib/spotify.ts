@@ -45,7 +45,6 @@ async function getAccessToken(): Promise<string> {
       grant_type: "refresh_token",
       refresh_token: refresh_token!,
     }),
-    cache: "no-store",
   });
 
   const data = await res.json();
@@ -116,7 +115,7 @@ export async function getRecentlyPlayed(
       `${BASE}/me/player/recently-played?limit=${limit}`,
       {
         headers: { Authorization: `Bearer ${token}` },
-        cache: "no-store",
+        next: { revalidate: 120 },
       },
     );
 
@@ -151,7 +150,7 @@ export async function getTopTracks(
       `${BASE}/me/top/tracks?time_range=${timeRange}&limit=${limit}`,
       {
         headers: { Authorization: `Bearer ${token}` },
-        cache: "no-store",
+        next: { revalidate: 120 },
       },
     );
 
@@ -181,7 +180,7 @@ export async function getTopArtists(
       `${BASE}/me/top/artists?time_range=${timeRange}&limit=${limit}`,
       {
         headers: { Authorization: `Bearer ${token}` },
-        cache: "no-store",
+        next: { revalidate: 120 },
       },
     );
 
