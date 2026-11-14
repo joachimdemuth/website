@@ -17,6 +17,12 @@ Design: UX design, product design, interaction design, Figma
 Engineering: TypeScript, React, Next.js, Tailwind CSS, Node.js, AI/agentic workflows
 Leadership: product direction, engineering team management, technical decision-making
 
+## Highlights
+
+- Built and lead a team of 10 developers at P-Secure.
+- Redesigned and migrated P-Secure's platform from .NET Razor to a modern React/Next.js frontend, now the startup's main product.
+- P-Secure has raised two funding rounds since the migration.
+
 ## Work
 
 - Tech Lead at P-Secure (2025–present): https://p-secure.com
@@ -36,7 +42,11 @@ Film photography (Olympus OM-1, Olympus Mju I and others), vinyl record collecti
 
 ## Open to
 
-Collaborating on projects where design and engineering need to work together. Particularly useful early — taking an idea from concept through to a working product built on modern frameworks like Next.js and React. Comfortable owning both the product thinking and the implementation, or working alongside a team that needs someone who can bridge the two. Reach out at jdemuth18@gmail.com.
+Collaborating on projects where design and engineering need to work together. Particularly useful early — taking an idea from concept through to a working product built on modern frameworks like Next.js and React. Comfortable owning both the product thinking and the implementation, or working alongside a team that needs someone who can bridge the two. Reach out at hello@joachimdemuth.com.
+
+## Data
+
+- Structured profile (JSON): https://joachimdemuth.com/api/profile
 
 ## Links
 
@@ -44,4 +54,4 @@ Collaborating on projects where design and engineering need to work together. Pa
 - GitHub: https://github.com/joachimdemuth
 - X: https://x.com/joachimdemuth
 - LinkedIn: https://linkedin.com/in/joachimdemuth
-- Email: jdemuth18@gmail.com
+- Email: hello@joachimdemuth.com

@@ -1,47 +1,8 @@
 import { GradientText } from "./components/gradient-text";
 import { NowPlayingCompact } from "./components/now-playing-compact";
+import { experience, skills } from "@/lib/profile";
 
-const experience: { role: string; company: string; href: string | null; period: string }[] = [
-  {
-    role: "Tech Lead",
-    company: "P-Secure",
-    href: "https://www.p-secure.com",
-    period: "2025 --",
-  },
-  {
-    role: "Design Engineer",
-    company: "P-Secure",
-    href: "https://www.p-secure.com",
-    period: "2024 -- 2025",
-  },
-  {
-    role: "Product Designer",
-    company: "Maybe Tomorrow",
-    href: null,
-    period: "2023 -- 2024",
-  },
-  {
-    role: "Digital Designer",
-    company: "VENZO",
-    href: "https://venzo.com",
-    period: "2022 -- 2023",
-  },
-  {
-    role: "Digital Designer",
-    company: "Telenor",
-    href: "https://telenor.dk",
-    period: "2021 -- 2022",
-  },
-  {
-    role: "UX Design Student",
-    company: "Telenor",
-    href: "https://telenor.dk",
-    period: "2020 -- 2021",
-  },
-];
-
-const jsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
   name: "Joachim Demuth",
   jobTitle: "Tech Lead",
@@ -61,7 +22,18 @@ const jsonLd = {
     addressLocality: "Copenhagen",
     addressCountry: "DK",
   },
-  email: "jdemuth18@gmail.com",
+  email: "hello@joachimdemuth.com",
+  knowsAbout: [...skills.design, ...skills.engineering, ...skills.leadership],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "IT University of Copenhagen" },
+    { "@type": "CollegeOrUniversity", name: "Aarhus University" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: person,
 };
 
 export default function Home() {
@@ -143,7 +115,7 @@ export default function Home() {
         >
           <GradientText>linkedin</GradientText>
         </a>
-        <a href="mailto:jdemuth18@gmail.com">
+        <a href="mailto:hello@joachimdemuth.com">
           <GradientText>email</GradientText>
         </a>
       </div>

@@ -4,7 +4,7 @@ import { projects } from "./data";
 import { TechIcon } from "./tech-icon";
 
 export const metadata: Metadata = {
-  title: "Projects - Joachim Demuth",
+  title: "Projects",
   description: "Things I've built.",
 };
 
@@ -60,7 +60,7 @@ export default function Projects() {
       <div className="animate-in mt-16 border-t border-white/5 pt-10" style={{ "--delay": "500ms" } as React.CSSProperties}>
         <p className="text-[15px] text-muted">
           Have something you want to build?{" "}
-          <a href="mailto:jdemuth18@gmail.com">
+          <a href="mailto:hello@joachimdemuth.com">
             <GradientText>Get in touch.</GradientText>
           </a>
         </p>
