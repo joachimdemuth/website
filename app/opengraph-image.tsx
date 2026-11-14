@@ -37,7 +37,7 @@ export default async function Image() {
             marginTop: 20,
           }}
         >
-          Designer turned tech lead, Copenhagen
+          Tech Lead based in Copenhagen
         </div>
       </div>
     ),

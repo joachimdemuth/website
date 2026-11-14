@@ -21,7 +21,7 @@ export const projects: Project[] = [
   // },
   {
     title: "P-Secure",
-    description: "Automated background checks for companies working in critical infrastructure.",
+    description: "Automated background checks for companies working in critical infrastructure. Built and designed it and currently leading the development around the product.",
     url: "https://p-secure.com",
     type: "Work",
     tech: ["nextjs", "typescript", "tailwind", "Azure DevOps", "CI/CD"],
