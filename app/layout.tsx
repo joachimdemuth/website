@@ -41,6 +41,9 @@ export const metadata: Metadata = {
     description: "Tech Lead based in Copenhagen. Building products and teams at P-Secure.",
     creator: "@joachimdemuth",
   },
+  alternates: {
+    canonical: "./",
+  },
   robots: {
     index: true,
     follow: true,

@@ -4,7 +4,7 @@ import { getCollection } from "@/lib/discogs";
 import { MusicTabs } from "./music-tabs";
 
 export const metadata: Metadata = {
-  title: "Music - Joachim Demuth",
+  title: "Music",
   description: "What I've been listening to.",
 };
 

@@ -3,7 +3,7 @@ import { PhotoGrid } from "./photo-grid";
 import { photos } from "./data";
 
 export const metadata: Metadata = {
-  title: "Photos - Joachim Demuth",
+  title: "Photos",
   description: "Film photography by Joachim Demuth.",
 };
 

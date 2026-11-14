@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notes } from "./data";
 
 export const metadata: Metadata = {
-  title: "Notes - Joachim Demuth",
+  title: "Notes",
   description: "Short thoughts and observations.",
 };
 
