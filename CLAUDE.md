@@ -102,7 +102,7 @@ Personal portfolio site for Joachim Demuth (Tech Lead, Copenhagen). Live at prod
 
 ## Discogs integration
 
-Library at `lib/discogs.ts`. Fetches the public collection for the configured username — no API key required. Rate limiter at `lib/rate-limit.ts` (8 req/60s, in-memory).
+Library at `lib/discogs.ts`. Fetches the collection for the configured username. Requires `DISCOGS_TOKEN` (personal access token from Discogs → Settings → Developers), since Discogs rejects anonymous requests. Rate limiter at `lib/rate-limit.ts` (8 req/60s, in-memory).
 
 - Username: `DISCOGS_USERNAME` env var, defaults to `"demuth11"`
 - Collection revalidates every 604800s (1 week) — records don't change often
