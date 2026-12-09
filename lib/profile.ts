@@ -11,7 +11,6 @@ export const experience: Experience[] = [
   { role: "Product Designer", company: "Maybe Tomorrow", href: null, period: "2023 -- 2024" },
   { role: "Digital Designer", company: "VENZO", href: "https://venzo.com", period: "2022 -- 2023" },
   { role: "Digital Designer", company: "Telenor", href: "https://telenor.dk", period: "2021 -- 2022" },
-  { role: "UX Design Student", company: "Telenor", href: "https://telenor.dk", period: "2020 -- 2021" },
 ];
 
 export const highlights = [
