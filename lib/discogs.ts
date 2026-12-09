@@ -30,6 +30,13 @@ interface DiscogsCollectionResponse {
 }
 
 export async function getCollection(): Promise<VinylRecord[] | null> {
+  // Discogs rejects anonymous API requests, even for public collections
+  const token = process.env.DISCOGS_TOKEN;
+  if (!token) {
+    console.error("Discogs collection: DISCOGS_TOKEN is not set");
+    return null;
+  }
+
   const rate = checkRateLimit("discogs-collection");
   if (!rate.ok) {
     console.warn(`Discogs rate limit hit, retry after ${rate.retryAfter}s`);
@@ -40,7 +47,10 @@ export async function getCollection(): Promise<VinylRecord[] | null> {
     const res = await fetch(
       `${BASE}/users/${USERNAME}/collection/folders/0/releases?page=1&per_page=500&sort=artist&sort_order=asc`,
       {
-        headers: { "User-Agent": DISCOGS_USER_AGENT },
+        headers: {
+          "User-Agent": DISCOGS_USER_AGENT,
+          Authorization: `Discogs token=${token}`,
+        },
         next: { revalidate: 604800 }, // 1 week
       },
     );
